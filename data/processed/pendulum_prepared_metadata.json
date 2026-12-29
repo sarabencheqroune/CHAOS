@@ -1,0 +1,35 @@
+{
+  "system": "pendulum",
+  "feature_names": [
+    "sin_theta1",
+    "cos_theta1",
+    "omega1",
+    "sin_theta2",
+    "cos_theta2",
+    "omega2"
+  ],
+  "feature_representation": "sincos angles and angular velocities",
+  "shape": [
+    80,
+    2501,
+    6
+  ],
+  "dtype": "float32",
+  "dt": 0.02,
+  "split_seed": 43,
+  "split_method": "trajectory-level 80/10/10 before windowing",
+  "lookback": 50,
+  "one_step_horizon": 1,
+  "train_stride": 5,
+  "evaluation_stride": 10,
+  "rollout_steps": 250,
+  "rollout_stride": 250,
+  "normalization": "training-only feature mean/std",
+  "target": "(next normalized feature - last normalized feature) / training RMS increment",
+  "index_columns": [
+    "trajectory_row",
+    "start_sample"
+  ],
+  "raw_sha256": "e310456e1e04e23a4fde3bccbdac168bd74d459ed1f6f9865b04ba069e000dfc",
+  "prepared_sha256": "d4a15f3f220a823f77ce785fdf6c0d8d086bd6410ba63efcd7e2be70636ef3cd"
+}

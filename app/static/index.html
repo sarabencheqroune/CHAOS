@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAOS — Predicting the unpredictable</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#overview" aria-label="CHAOS overview"><span class="brand-mark">✳</span> CHAOS<span class="brand-dot">.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a><a href="#dynamics">Dynamics</a><a href="#forecast">Forecast</a><a href="#horizon">Horizon</a>
+  </nav>
+</header>
+<main>
+  <div id="loading" class="status" role="status">Loading experimental results…</div>
+  <div id="app" hidden>
+  <section id="overview" class="view hero-view">
+    <div class="hero">
+      <div class="hero-copy"><a class="button primary" href="#dynamics">Watch it move</a></div>
+      <div class="hero-visual"><canvas id="heroCanvas" aria-label="Lorenz attractor from a simulated trajectory"></canvas></div>
+    </div>
+    <div class="metrics" id="overviewMetrics"></div>
+    <div class="section-header small"><h2>How long can models see?</h2><p id="overviewThreshold"></p></div><div class="overview-grid" id="overviewCards"></div>
+    <p class="scope">Experiments on two simulated systems, not a universal limit of predictability.</p>
+    
+  </section>
+  <section id="dynamics" class="view" hidden>
+    <div class="section-header"><div><h2>Small changes. Different futures.</h2></div><p>Explore the numerical trajectories of the Lorenz attractor and double pendulum.</p></div>
+    <div class="controls"><div id="dynamicsSystem" class="segmented" aria-label="Dynamical system"></div><label>Trajectory <select id="simChoice"></select></label></div>
+    <div class="panel main-panel">
+      <div class="panel-top"><div><h3 id="simTitle"></h3><p id="simDetail"></p></div><button class="button" id="simPlay">Play</button></div>
+      <canvas class="large-canvas" id="simCanvas" aria-label="Animated simulation"></canvas>
+      <div class="timeline"><span id="simTime"></span><input id="simSlider" step="any" type="range" min="0" value="0" aria-label="Simulation time"><label>Speed <select id="simSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+    </div>
+    <div class="section-header small"><div><h2>The butterfly effect</h2></div></div>
+    <div class="panel"><div class="panel-top"><h3>Initial-state sensitivity</h3><label>Pair <select id="pairChoice"></select></label></div><canvas id="twinCanvas" class="twins" aria-label="Two nearly identical starts drifting apart"></canvas><canvas id="butterflyCanvas" class="chart" aria-label="Logarithmic paired separation over time"></canvas><div class="timeline"><button class="button" id="twinPlay">Play</button><span id="twinTime"></span><input id="twinSlider" type="range" min="0" value="0" aria-label="Perturbation experiment time"></div><p class="scope">The two glowing points represent logarithmic separation, not physical positions. The chart shows all twelve experiments.</p><div id="butterflyStats" class="inline-stats"></div></div>
+  </section>
+  <section id="forecast" class="view" hidden>
+    <div class="section-header"><div><h2>Where predictions diverge.</h2></div><p>Compare recursive predictions against the observed future, starting from 50 true samples.</p></div>
+    <div class="controls"><div id="forecastSystem" class="segmented"></div><label>Test trajectory <select id="caseChoice"></select></label><label>Signal <select id="featureChoice"></select></label></div>
+    <div class="panel"><div class="panel-top"><div><h3>250-step forecast</h3><p id="forecastSubtitle"></p></div><button class="button" id="forecastPlay">Play</button></div><div id="methodToggles" class="method-toggles"></div>
+      <p id="forecastCriterion" class="scope"></p><div id="verdicts" class="verdicts"></div><canvas id="forecastCanvas" class="chart tall" aria-label="Actual and predicted signal"></canvas>
+      <div class="timeline"><span id="forecastTime"></span><input id="forecastSlider" type="range" min="0" max="249" value="0" aria-label="Forecast time"></div>
+    </div>
+    <div class="panel split-panel"><div><div class="panel-top"><h3>State comparison</h3></div><canvas id="forecastState" class="medium-canvas" aria-label="Current true and predicted states"></canvas></div><div><div class="panel-top"><h3>Error accumulation</h3></div><canvas id="forecastError" class="medium-canvas" aria-label="Standardized RMSE versus forecast horizon"></canvas></div></div>
+    <details class="panel"><summary>Test performance</summary><p class="scope">Standardized RMSE; lower is better. One-step predictions use true context, while the 250-step forecasts are recursive.</p><div class="table-scroll"><table id="forecastTable"></table></div></details>
+  </section>
+  <section id="horizon" class="view" hidden>
+    <div class="section-header"><div><h2>How long can we trust a forecast?</h2></div><p>Reliability is the fraction of test anchors that have never crossed the selected error threshold.</p></div>
+    <div class="controls"><div id="horizonSystem" class="segmented"></div><label>Error threshold <select id="thresholdChoice"></select></label></div>
+    <div id="horizonCards" class="horizon-cards"></div>
+    <div class="panel"><div class="panel-top"><div><h3>Forecast reliability</h3><p>80% target · shaded bands: pointwise bootstrap intervals for LSTM and GRU</p></div></div><canvas id="horizonCanvas" class="chart tall" aria-label="Reliability curves and uncertainty intervals"></canvas></div>
+    <details class="panel"><summary>Threshold sensitivity</summary><div class="table-scroll"><table id="horizonTable"></table></div></details>
+    <details class="note"><summary>How this was measured</summary>The 72 anchors per system originate from eight test trajectories. Bootstrap intervals resample entire trajectories. A horizon reaching the five-unit observation limit is a lower bound; zero means the 80% reliability requirement fails at the first sampled step.</details>
+  </section>
+  <footer>CHAOS <span> / </span> Predicting the Unpredictable <span> / </span> Experimental scientific machine learning</footer>
+  </div>
+</main>
+</body></html>

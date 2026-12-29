@@ -1,0 +1,3 @@
+system,split,baseline,standardized_feature_rmse,windows
+lorenz,validation,persistence,0.14785664966357392,1968
+pendulum,validation,persistence,0.08120928102845756,1968

@@ -1,0 +1,7 @@
+system,split,trajectories,one_step_windows,rollout_anchors
+lorenz,train,64,31424,0
+lorenz,validation,8,1968,72
+lorenz,test,8,1968,72
+pendulum,train,64,31424,0
+pendulum,validation,8,1968,72
+pendulum,test,8,1968,72

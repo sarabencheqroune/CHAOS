@@ -1,0 +1,47 @@
+{
+  "system": "lorenz",
+  "parameters": {
+    "sigma": 10.0,
+    "rho": 28.0,
+    "beta": 2.6666666666666665
+  },
+  "solver": "DOP853",
+  "rtol": 1e-09,
+  "atol": 1e-11,
+  "sampling_interval": 0.02,
+  "burn_in": 10.0,
+  "retained_duration": 50.0,
+  "n_trajectories": 80,
+  "steps_per_trajectory": 2501,
+  "state_variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "shape": [
+    80,
+    2501,
+    3
+  ],
+  "dtype": "float64",
+  "seed": 42,
+  "initial_state_bounds": {
+    "lower": [
+      -15.0,
+      -15.0,
+      5.0
+    ],
+    "upper": [
+      15.0,
+      15.0,
+      35.0
+    ]
+  },
+  "time_reference": "relative to end of burn-in",
+  "initial_states_reference": "at solver time zero, before burn-in",
+  "generation_seconds": 12.723148583027069,
+  "short_tolerance_max_component_difference": 5.124331892147893e-08,
+  "sha256": "c1a532344d43a0c674bdce03d91d1f57d193ce64b88285247e41808590497ba3",
+  "numpy_version": "2.5.5",
+  "scipy_version": "1.18.1"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "dashboard_file": "chaos_dashboard.json",
+  "dashboard_sha256": "d88f90be42ed0f6ca834e72421a3cf903f415431316529807f5028dea11dead0",
+  "dashboard_size_bytes": 1819664,
+  "evaluation_manifest_sha256": "c91acb92a2224d6fd33fc165631f2a37d4d07073feb1df062c12d84f7aa30a35",
+  "horizon_manifest_sha256": "a8c79c813477c44180e10e804ebb775c1fa8bb314fc0cdfd158ae4345c5a3ef1",
+  "figures": {
+    "chaos_final_scorecard.png": "9a1efac95b7c56a25414aec4e34d58a7a3643abf4aa30d498e8f5dd5ca1dc9f9",
+    "chaos_final_reliability.png": "2c609b67af8e1ea621982614df9cc7371eb05dae11dd40551ae84241469dc682",
+    "chaos_final_forecast_cases.png": "eddcbcbb69d803972303a76a7d67f79a3a3b460dec7e3c983a2a0ad7e3d2127d"
+  }
+}

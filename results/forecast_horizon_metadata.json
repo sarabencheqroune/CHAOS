@@ -1,0 +1,37 @@
+{
+  "primary_threshold": 0.1,
+  "thresholds": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "reliability_level": 0.8,
+  "observation_end": 5.0,
+  "dt": 0.02,
+  "evaluation_split": "test",
+  "anchor_count_per_system": 72,
+  "test_trajectories_per_system": 8,
+  "bootstrap_seed": 45,
+  "bootstrap_repetitions": 1000,
+  "bootstrap_unit": "whole test trajectory (nine anchors retained)",
+  "crossing_rule": "first sampled distance >= threshold",
+  "right_censoring": "threshold not crossed by observation end; crossing time missing",
+  "horizon_rule": "last sampled time with fraction reliable >= 0.8; zero if none; final time lower bound",
+  "distance_scales": {
+    "lorenz": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "pendulum": [
+      1.0,
+      3.132091952673165,
+      1.0,
+      3.132091952673165
+    ]
+  },
+  "source_rollout_sha256": {
+    "lorenz": "bd41c42ace96b6f1085f8a18b1c5d368d7557280da131ac5679add10ccfdea0b",
+    "pendulum": "8ef3292d0fc13210c3f5af1b1425b24dead715a5895314f7230e22418f738cf1"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "experiment": "paired_initial_state_sensitivity",
+  "seed": 44,
+  "pairs_per_system": 12,
+  "initial_normalized_separation": 1e-07,
+  "distance": "dimensionless Euclidean; shortest angular difference for pendulum angles",
+  "scales": {
+    "lorenz": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "pendulum": [
+      1.0,
+      3.132091952673165,
+      1.0,
+      3.132091952673165
+    ]
+  },
+  "threshold": 0.1,
+  "dt": 0.02,
+  "duration": 20.0,
+  "time_units": {
+    "lorenz": "model time",
+    "pendulum": "seconds"
+  },
+  "solver": "DOP853",
+  "rtol": 1e-11,
+  "atol": 1e-13,
+  "short_control_max_distance": {
+    "lorenz": 4.0073303482039454e-11,
+    "pendulum": 2.786695749572328e-11
+  },
+  "runtime_seconds": 4.771580458036624,
+  "lorenz_burn_in": 10.0,
+  "pendulum_burn_in": 0.0,
+  "right_censoring": "No threshold crossing by observation end; crossing time missing",
+  "parameters": {
+    "lorenz": {
+      "sigma": 10,
+      "rho": 28,
+      "beta": 2.6666666666666665
+    },
+    "pendulum": {
+      "m1_kg": 1,
+      "m2_kg": 1,
+      "l1_m": 1,
+      "l2_m": 1,
+      "g_m_s2": 9.81
+    }
+  }
+}

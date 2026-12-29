@@ -1,0 +1,33 @@
+{
+  "system": "logistic_map",
+  "initial_state": 0.123456789,
+  "perturbation": 1e-09,
+  "separation_threshold": 0.1,
+  "first_threshold_crossing_iteration": 27,
+  "lyapunov_burn_in": 1500,
+  "lyapunov_evaluation_iterations": 20000,
+  "regimes": [
+    {
+      "r": 2.8,
+      "regime": "Stable fixed point",
+      "lyapunov_per_iteration": -0.22314355131421015,
+      "clipped_terms": 0
+    },
+    {
+      "r": 3.2,
+      "regime": "Period-two orbit",
+      "lyapunov_per_iteration": -0.9162907318741625,
+      "clipped_terms": 0
+    },
+    {
+      "r": 4.0,
+      "regime": "Chaotic regime",
+      "lyapunov_per_iteration": 0.6931367258988103,
+      "clipped_terms": 0
+    }
+  ],
+  "bifurcation_parameter_count": 1100,
+  "bifurcation_burn_in": 800,
+  "bifurcation_retained_iterations": 120,
+  "note": "Illustrative deterministic simulation; no model training or test forecast yet."
+}

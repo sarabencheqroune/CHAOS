@@ -1,0 +1,66 @@
+{
+  "system": "double_pendulum",
+  "parameters": {
+    "m1_kg": 1.0,
+    "m2_kg": 1.0,
+    "l1_m": 1.0,
+    "l2_m": 1.0,
+    "g_m_s2": 9.81
+  },
+  "solver": "DOP853",
+  "rtol": 1e-09,
+  "atol": 1e-11,
+  "sampling_interval": 0.02,
+  "burn_in": 0.0,
+  "retained_duration": 50.0,
+  "n_trajectories": 80,
+  "steps_per_trajectory": 2501,
+  "state_variables": [
+    "theta1",
+    "omega1",
+    "theta2",
+    "omega2"
+  ],
+  "state_units": [
+    "rad",
+    "rad/s",
+    "rad",
+    "rad/s"
+  ],
+  "angles": "unwrapped, from downward vertical",
+  "shape": [
+    80,
+    2501,
+    4
+  ],
+  "dtype": "float64",
+  "seed": 43,
+  "initial_state_sampling": {
+    "theta1_abs_range": [
+      1.4,
+      2.7
+    ],
+    "theta1_sign": "equiprobable",
+    "theta2_range": [
+      -2.7,
+      2.7
+    ],
+    "omega1_range": [
+      -0.5,
+      0.5
+    ],
+    "omega2_range": [
+      -0.5,
+      0.5
+    ]
+  },
+  "generation_seconds": 14.270800583006348,
+  "short_tolerance_max_component_difference": 1.2652789704858947e-08,
+  "energy_scale_j": 29.43,
+  "max_absolute_energy_drift_j": 3.945533293858716e-06,
+  "max_normalized_energy_drift": 1.340650116839523e-07,
+  "energy_acceptance_threshold": 1e-05,
+  "sha256": "e310456e1e04e23a4fde3bccbdac168bd74d459ed1f6f9865b04ba069e000dfc",
+  "numpy_version": "2.5.5",
+  "scipy_version": "1.18.1"
+}

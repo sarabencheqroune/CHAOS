@@ -1,0 +1,4 @@
+r,regime,lyapunov_per_iteration,clipped_terms
+2.8,Stable fixed point,-0.22314355131421015,0
+3.2,Period-two orbit,-0.9162907318741625,0
+4.0,Chaotic regime,0.6931367258988103,0
