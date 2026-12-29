@@ -291,10 +291,6 @@ CHAOS studies synthetic trajectories at fixed physical parameters. It does not m
 
 The project demonstrates the difference between numerical determinism, statistical forecasting accuracy and operational predictability.
 
-## Report
-
-The accompanying [CHAOS technical report](CHAOS_Report.pdf) provides detailed mathematical derivations, simulation validation, model configurations, evaluation tables, reliability analysis and frontend screenshots.
-
 ## Author
 
 **Sara Bencheqroune**
